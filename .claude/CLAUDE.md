@@ -27,13 +27,13 @@
 
 - `SKILL.md`：必需。YAML frontmatter 含 `name`（kebab-case）、`description`（触发描述，写清何时用/何时不用）
 - `references/`：参考文档，按需加载
-- `scripts/`：可执行脚本（本仓库统一用 PowerShell `.ps1`）
+- `scripts/`：可执行脚本（默认用 PowerShell `.ps1`，跨平台例外见「环境约定」）
 - `evals/`：触发与质量评估（`evals.json`、`trigger-eval.json`）
 - `assets/`：模板、图片等静态资源
 
 ## 环境约定
 
-- 平台：Windows 11 + PowerShell（`pwsh`）。所有脚本写成 `.ps1`，不用 `.sh`。
+- 平台：Windows 11 + PowerShell（`pwsh`）。脚本默认写成 `.ps1`；需要同时支持 Windows 和 Mac 的 skill 用 Node `.mjs`（如 chat-sync、session-cleanup）。不用 `.sh`。
 - 本地敏感配置走 `local-config.json`（已被根 `.gitignore` 忽略），并提供 `local-config.template.json` 作为模板提交。
 
 ## "测试"含义

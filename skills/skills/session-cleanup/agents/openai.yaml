@@ -1,0 +1,5 @@
+interface:
+  display_name: "Session Cleanup"
+  short_description: "找出当前会话下载或生成的临时文件，编号列出，确认后移到回收站或废纸篓"
+policy:
+  allow_implicit_invocation: false

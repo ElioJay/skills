@@ -1,0 +1,19 @@
+{
+  "skill_name": "session-cleanup",
+  "should_trigger": [
+    "/session-cleanup",
+    "/session-cleanup list",
+    "/session-cleanup 3f2a9c1e-8b7d-4e21-9a0f-6c5d4b3a2e10",
+    "$session-cleanup",
+    "$session-cleanup list",
+    "/skill:session-cleanup"
+  ],
+  "should_not_trigger": [
+    "任务做完了，把临时文件清理一下（没有显式调用，不接管）",
+    "把 build/ 目录删掉（用户点名的具体文件，直接按删除确认规则处理）",
+    "C 盘满了，帮我清理一下磁盘和缓存",
+    "把这段代码里没用的函数删掉（用 code-slimming）",
+    "清理一下远端已经删除的本地 git 分支",
+    "%TEMP% 里堆了好多老文件，帮我看看哪些能删"
+  ]
+}

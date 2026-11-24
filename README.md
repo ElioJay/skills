@@ -201,6 +201,7 @@ git clone --depth 1 https://github.com/ElioJay/skills.git
 | [`skill-creator-guide`](./skills/skills/skill-creator-guide/SKILL.md) | Claude + Codex | 通过对话生成结构清楚的 Skill 草稿。 |
 | [`ambitious`](./skills/skills/ambitious/SKILL.md) | Claude + Codex | 把普通任务按高度、深度、广度改写成更有野心的方案，确认后再执行；仅手动调用。 |
 | [`chat-sync`](./skills/skills/chat-sync/SKILL.md) | Claude + Codex + pi + DeepSeek Harness | 把当前会话增量同步到 Markdown 文件的指定章节，写成编号问答：问是原话，答是压缩后的 AI 回复；仅手动调用。 |
+| [`session-cleanup`](./skills/skills/session-cleanup/SKILL.md) | Claude + Codex + pi + DeepSeek Harness | 找出当前会话下载或生成的临时文件，编号列出，确认后移到回收站或废纸篓，绝不永久删除；仅手动调用。 |
 
 ## 仓库结构
 

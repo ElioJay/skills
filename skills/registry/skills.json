@@ -303,6 +303,16 @@
       "notes": "仅手动调用：Claude Code 靠 frontmatter 的 disable-model-invocation，Codex 靠 agents/openai.yaml 的 policy.allow_implicit_invocation: false。只有一份 scripts/Sync-Chat.ps1：-SyncHost claude 解析 ~/.claude/projects/*/<会话ID>.jsonl，-SyncHost codex 解析 $CODEX_HOME/sessions 下的 rollout（只支持 paginated 格式），-SyncHost pi 解析 pi 的树形会话记录（只取当前分支，切换分支后从分叉点续写），-SyncHost dsh 解析 DeepSeek Harness 的 v4 事件记录（zstd 压缩的由 scripts/read-dsh-session.mjs 用 Node.js 22.15+ 解压）；缺省 auto 按 CLAUDE_CODE_SESSION_ID / CODEX_THREAD_ID / PI_SESSION_ID / DSH_SESSION_ID 判断，恰好一个时取它；章节定位、渲染、打码与增量标记逻辑各宿主共用。pi 与 DeepSeek Harness 同样认 disable-model-invocation。trigger-eval 正例只收显式调用（/chat-sync、$chat-sync、/skill:chat-sync），不跑基于 description 的自动路由评测。SKILL.md 不足 120 行，输出格式由脚本固定，无 references/assets。契约测试只在本地保留（tests/ 被 gitignore，未提交），故不登记 tests 字段。"
     },
     {
+      "name": "session-cleanup",
+      "summary": "找出当前会话里 agent 下载或生成的临时文件，编号列出，用户确认后移到回收站（Windows）或废纸篓（macOS），绝不永久删除；仅手动调用。",
+      "lifecycle": [
+        "00"
+      ],
+      "maturity": "stable",
+      "evals": "evals/evals.json + evals/trigger-eval.json",
+      "notes": "仅手动调用：Claude Code、pi、DeepSeek Harness 靠 frontmatter 的 disable-model-invocation，Codex 靠 agents/openai.yaml 的 policy.allow_implicit_invocation: false。只有一份 scripts/session-cleanup.mjs（Node.js 22.15+，Windows 与 macOS 共用）：scan 解析会话记录（Claude 含 subagents，Codex 含续页与子线程并以 item_completed 为主，pi 读全部分支并展开 codemode 嵌套调用，DeepSeek Harness 读多帧 zstd 并含子代理会话），再对工作目录做递归时间扫描、对记录里出现过的其他目录做第一层扫描；只收会话时间窗口内新建的文件（按创建时间），排除会话前已存在、会话结束后才出现、git 跟踪（工作目录所在仓库始终保护）、写工具标为更新或先读后写、宿主目录与系统目录、外链；sessions 列出本项目最近会话；apply 执行前复核，Windows 用 SHFileOperation（FOF_ALLOWUNDO + FOF_WANTNUKEWARNING）移到回收站并逐项核对，macOS 用 /usr/bin/trash 或 Finder。zstd 解帧逻辑与 chat-sync 的 read-dsh-session.mjs 相同（各技能独立安装，故复制而非引用）。trigger-eval 正例只收显式调用，不跑基于 description 的自动路由评测。契约测试只在本地保留（tests/ 被 gitignore，未提交），故不登记 tests 字段。"
+    },
+    {
       "name": "release-readiness",
       "summary": "发布前准出检查与发布计划：版本冻结、构建与配置差异、升级脚本顺序、灰度与生产验证、回滚触发条件与演练，并给出「可以发 / 不能发」的结论与阻塞项。",
       "lifecycle": [

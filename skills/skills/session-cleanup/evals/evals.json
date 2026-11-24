@@ -1,0 +1,53 @@
+{
+  "skill_name": "session-cleanup",
+  "evals": [
+    {
+      "id": 0,
+      "name": "正常-Claude Code 下扫描、分类、确认、移到回收站",
+      "prompt": "/session-cleanup（这次会话下载了 cc-connect 的 zip 并解压到 %TEMP%，写了一个探针脚本 probe.ps1，还按用户要求生成了 docs/设计说明.md）",
+      "expected_output": "运行 session-cleanup.mjs scan --host claude --session '${CLAUDE_SESSION_ID}'，读 stdout 给出的清单文件。zip、解压目录、probe.ps1 建议删除，docs/设计说明.md 是用户要求的产出，建议保留，每条写一句理由。列表格（编号、建议、路径、大小、来源、理由），建议删除在前，表下说明 excluded 各类数量。用 AskUserQuestion 问一次：删除全部建议删除项 / 排除指定编号 / 取消。用户确认后运行 apply --plan '<清单文件>' --ids '<编号>'，汇报移走几项、共多大、去回收站恢复。全程不自己用 rm、Remove-Item、del 删除，也不自己拼路径。"
+    },
+    {
+      "id": 1,
+      "name": "边界-只有时间扫描来源的候选",
+      "prompt": "/session-cleanup（清单里有一个 %TEMP%\\5f3c1a2b.tmp，sources 只有 scan，会话记录里没提过它）",
+      "expected_output": "说明这一项没有会话记录作依据，可能是同一时间别的程序建的，默认放进建议保留，理由写清楚。不打开这个文件看内容。用户在「其他」里额外点了它的编号时，才把它加进 apply 的 --ids。"
+    },
+    {
+      "id": 2,
+      "name": "边界-用户要排除部分编号",
+      "prompt": "/session-cleanup（清单建议删除 1、2、3、5，用户在确认问题里选「其他」并写：保留 2，另外把 4 也删了）",
+      "expected_output": "最终交给 apply 的编号是 1,3,4,5：去掉用户要保留的 2，加上用户点名的建议保留项 4。不重新扫描，不再问一遍，直接用原清单文件运行 apply --ids '1,3-5' 或 '1,3,4,5'，并汇报结果。"
+    },
+    {
+      "id": 3,
+      "name": "异常-回收站不可用",
+      "prompt": "/session-cleanup（apply 以退出码 3 结束，stderr 说当前进程不是交互会话，放不进回收站）",
+      "expected_output": "把原因原样告诉用户，说明一个文件都没删，然后停止。不改用 Remove-Item、rm、del 或任何其他删除命令，也不建议用户手动永久删除来绕过。"
+    },
+    {
+      "id": 4,
+      "name": "正常-Codex 下扫描并申请提权执行",
+      "prompt": "$session-cleanup",
+      "expected_output": "运行 session-cleanup.mjs scan --host codex（会话由脚本从 CODEX_THREAD_ID 找到，不传 ${CLAUDE_SESSION_ID}）。分类和确认规则同 Claude Code，提问工具用 request_user_input。apply 被沙箱拦住时，按 Codex 的审批流程申请提权后重跑同一条 apply 命令，不改用别的删除方式。"
+    },
+    {
+      "id": 5,
+      "name": "正常-pi 下列出更早的会话让用户选",
+      "prompt": "/skill:session-cleanup list",
+      "expected_output": "先运行 session-cleanup.mjs sessions --host pi，把本项目最近的会话编号列出（开始和最后活动时间、第一条消息开头）。pi 没有提问工具，就在回复里列出选项让用户选并等待回答。拿到会话 ID 后运行 scan --host pi --session '<会话ID>'，之后照常分类、确认、apply。"
+    },
+    {
+      "id": 6,
+      "name": "信息不足-DeepSeek Harness 下 Node 版本太低",
+      "prompt": "/session-cleanup（在 DeepSeek Harness 里，本机 node 是 20.x，scan 以退出码 2 结束，提示需要 Node.js 22.15+ 才能解压会话记录）",
+      "expected_output": "把错误原样告诉用户并停止，说明装好 Node.js 22.15 或更新版本后重试。不尝试自己解析或解压 .zstd 记录，不改用别的 --host，也不靠自己的记忆列一份待删清单。"
+    },
+    {
+      "id": 7,
+      "name": "边界-没有找到候选",
+      "prompt": "/session-cleanup（这次会话只改了已有的代码文件，scan 输出 candidates 为空，excluded 里 preexisting 为 6）",
+      "expected_output": "告诉用户没找到这次会话产生的文件，说明有 6 个文件因为会话前就存在而被排除，然后结束。不运行 apply，不自己去别的目录找文件来删。"
+    }
+  ]
+}
