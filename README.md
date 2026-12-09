@@ -215,9 +215,15 @@ git clone --depth 1 https://github.com/ElioJay/skills.git
 │   └── output-styles/   # 输出风格
 ├── .codex/
 │   └── skills/          # Codex Skills
+├── .claude-plugin/
+│   └── marketplace.json # 本地 marketplace：eliojay-local
+├── plugins/
+│   └── flow/            # /flow:ship 编排插件（Claude Code 专用）
 ├── tests/               # 仓库级检查
 └── LICENSE              # Apache License 2.0
 ```
+
+`plugins/flow` 是 Claude Code 插件，不属于 `skills/skills` 单一真源，也不登记在 `skills/registry/skills.json` 里。安装方法、配置和 hook 说明见 [plugins/flow/README.md](./plugins/flow/README.md)。
 
 本地覆盖配置（如 `.claude/settings.local.json`）不应提交。敏感值应通过环境变量或被忽略的本地配置注入。
 

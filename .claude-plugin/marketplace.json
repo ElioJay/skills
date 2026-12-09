@@ -1,0 +1,11 @@
+{
+  "name": "eliojay-local",
+  "owner": { "name": "ElioJay" },
+  "plugins": [
+    {
+      "name": "flow",
+      "source": "./plugins/flow",
+      "description": "/flow:ship：需求到本地提交的编排工作流（Matt Pocock skills + 轻量 hook）"
+    }
+  ]
+}
