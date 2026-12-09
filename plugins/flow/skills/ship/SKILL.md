@@ -20,7 +20,7 @@ argument-hint: "<需求描述> | 继续 [feature-slug]"
 
 ## 0. 准备
 
-1. 运行 `git rev-parse --show-toplevel`，确认在 git 仓库里；不是就停下告诉用户，不要自行 `git init`。下文 `<repo>` 指仓库根目录。
+1. 运行 `git rev-parse --show-toplevel`，确认在 git 仓库里；不是就停下告诉用户，不要自行 `git init`。下文 `<repo>` 指仓库根目录。如果仓库还没有任何 commit（`git rev-parse HEAD` 失败），先做一次 `git commit --allow-empty -m "chore: initial commit"`，给后面的 baseCommit 一个基准。
 2. 读配置：`~/.claude/flow.json` 是默认值，`<repo>/.claude/flow.json` 逐项覆盖，两个文件都可以不存在。字段如下：
    - `artifactsDir`：规划产物目录，默认 `.scratch`，只能填项目内的单层目录名。下文 `<A>` = `<repo>/<artifactsDir>`。
    - `testCommand`：测试命令，可以省略。
