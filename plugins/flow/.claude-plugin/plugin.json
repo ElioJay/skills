@@ -1,5 +1,5 @@
 {
   "name": "flow",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "/flow:ship：基于 Matt Pocock skills 的需求到本地提交编排，两个人工闸口，4 个轻量 hook 负责进度注入、工单上下文注入和完成校验。"
 }
