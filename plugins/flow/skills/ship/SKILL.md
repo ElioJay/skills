@@ -81,10 +81,10 @@ argument-hint: "<需求描述> | 继续 [feature-slug]"
    5. 派发其他子代理时，不要在它们的 prompt 里复制第一行的标记。
    6. 最终回复用中文，不超过 10 行：做了什么、commit 列表、code-review 的发现和处理、遗留问题。
    ```
-3. **看结果**：子代理返回后，读 `<A>/<slug>/state.json` 里的 `tickets.NN`：
+3. **看结果**：等这个子代理的完成通知（task-notification）到了再读 `<A>/<slug>/state.json` 里的 `tickets.NN`。子代理的回报消息比完成通知先到，那时 SubagentStop hook 可能还在跑测试，读到的是旧状态。
    - `passed: true`：回到第 1 小步，做下一张。
    - `failed: true`：进入第 4 小步。
-   - 两个字段都没有，说明 hook 没有运行：主会话自己核对，跑测试命令、看工单 Status、看 `git status`。全部满足就把 `passed` 写成 true 继续；否则按失败处理。
+   - 两个字段都没有，说明 hook 没有运行，或者子代理结束时还有没回报的后台任务、hook 跳过了校验：主会话自己核对，跑测试命令、看工单 Status、看 `git status`。全部满足就把 `passed` 写成 true 继续；否则按失败处理。
 4. **失败处理**：停下来。先列出失败的工单、`lastFailure` 里的错误，以及子代理回复里提到已经尝试过的修法，再用 AskUserQuestion 让用户三选一：
    - 改 spec 或工单后重跑这张（推荐）：和用户一起改完再重新派发，hook 会把打回计数清零；
    - 用户手动接手：等用户说"继续"，核对通过后再做下一张；
