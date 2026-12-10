@@ -81,7 +81,7 @@ claude plugin enable flow@eliojay-local
 | SessionStart | `session-start.mjs` | 新会话、/clear 或压缩上下文后，注入未完成 feature 的进度摘要 |
 | UserPromptSubmit | `prompt-submit.mjs` | 每轮注入一行当前进度 |
 | PreToolUse (Agent) | `inject-ticket.mjs` | 派发 prompt 首行带 `<!-- flow-ticket: … -->` 的子代理时，注入 spec 和工单全文，并记录派发基线 |
-| SubagentStop | `verify-ticket.mjs` | 工单子代理结束时校验四项：Status 为 done、有新 commit、没有新增的未提交改动、测试通过。不通过就打回，满 3 次后标记 failed |
+| SubagentStop | `verify-ticket.mjs` | 工单子代理结束时校验四项：Status 为 done、有新 commit、没有新增的未提交改动、测试通过。不通过就打回，满 3 次后标记 failed。子代理还有没回报的后台任务（比如后台审查子代理）时，这次停止只是在等待，不校验也不计次数 |
 
 hook 命令写成 `node "${CLAUDE_PLUGIN_ROOT}/hooks/…"`，路径必须放在双引号里。实测 Claude Code 2.1.337（Windows）的行为是：
 
